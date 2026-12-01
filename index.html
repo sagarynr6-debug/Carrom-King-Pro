@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrom King Pro</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: #ffc857; }
+.card {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #1e293b;
+  border-radius: 15px;
+}
+input {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  width: 80%;
+}
+button {
+  padding: 12px 18px;
+  margin: 6px;
+  background: #ffc857;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>👑 Carrom King Pro</h1>
+<p>Carrom Practice & Scoreboard</p>
+
+<div class="card">
+<h2>Player Name</h2>
+<input id="player" placeholder="Enter player name">
+<button onclick="start()">Start</button>
+<p id="welcome"></p>
+</div>
+
+<div class="card">
+<h2>Score Counter</h2>
+<h1 id="score">0</h1>
+<button onclick="change(1)">+1</button>
+<button onclick="change(-1)">-1</button>
+<button onclick="reset()">Reset</button>
+</div>
+
+<script>
+let score = 0;
+
+function start() {
+  const name = document.getElementById("player").value.trim();
+  document.getElementById("welcome").innerText =
+    name ? "Welcome " + name + "!" : "Enter your name";
+}
+
+function change(value) {
+  score = Math.max(0, score + value);
+  document.getElementById("score").innerText = score;
+}
+
+function reset() {
+  score = 0;
+  document.getElementById("score").innerText = 0;
+}
+</script>
+
+</body>
+</html>
